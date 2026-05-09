@@ -104,19 +104,23 @@ def select_clips(
     return timeline
 
 
-def print_timeline(timeline: Timeline) -> None:
+def print_timeline(timeline: Timeline, concept: str | None = None) -> None:
+    if concept:
+        console.print(f"[bold magenta]叙事概念：[/]{concept}")
     table = Table(title=f"时间线（共 {timeline.total_duration:.1f}s）")
     table.add_column("#", style="dim")
-    table.add_column("主题", style="cyan")
+    table.add_column("角色", style="cyan")
     table.add_column("时长", style="magenta")
     table.add_column("源", style="yellow")
-    table.add_column("场景", style="green")
+    table.add_column("内容/理由", style="green")
     for i, c in enumerate(timeline.clips, 1):
+        why = getattr(c, "why", None)
+        content = why or (c.shot.scene or "-")
         table.add_row(
             str(i),
             c.theme,
             f"{c.duration:.1f}s",
-            f"{c.shot.source_path.name[:20]} @{c.shot.start:.1f}",
-            (c.shot.scene or "-")[:30],
+            f"{c.shot.source_path.name[:18]} @{c.shot.start:.1f}",
+            content[:48],
         )
     console.print(table)

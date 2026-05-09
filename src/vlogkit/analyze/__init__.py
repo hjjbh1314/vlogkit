@@ -16,6 +16,26 @@ from .scenes import detect_shots
 console = Console()
 
 
+def _merge_adjacent_same_source(scenes: list[tuple[float, float]],
+                                gap_tolerance: float = 0.15) -> list[tuple[float, float]]:
+    """合并 PySceneDetect 在同一视频里产生的相邻片段。
+
+    场景：4.6s 视频被切成 (0, 2.3) + (2.3, 4.6) — 实际是同一连续画面，
+    切镜阈值过敏感造成。这里把 |end_i - start_{i+1}| <= gap_tolerance 的合回。
+    """
+    if not scenes:
+        return scenes
+    scenes = sorted(scenes, key=lambda s: s[0])
+    merged = [scenes[0]]
+    for start, end in scenes[1:]:
+        prev_start, prev_end = merged[-1]
+        if start - prev_end <= gap_tolerance:
+            merged[-1] = (prev_start, max(prev_end, end))
+        else:
+            merged.append((start, end))
+    return merged
+
+
 def analyze_directory(
     directory: Path,
     filter_faces: bool = True,
@@ -36,6 +56,7 @@ def analyze_directory(
         meta = probe(video_path)
         metas.append(meta)
         scenes = detect_shots(video_path, min_shot_seconds=min_shot_seconds)
+        scenes = _merge_adjacent_same_source(scenes)
         for start, end in scenes:
             duration = end - start
             if duration < min_shot_seconds:

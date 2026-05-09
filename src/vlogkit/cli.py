@@ -64,8 +64,8 @@ def edit(
     """从素材目录自动剪辑出 Vlog 成片。"""
     from vlogkit.analyze import analyze_directory
     from vlogkit.beat import align_to_beats, detect_beats
-    from vlogkit.bgm import ensure_track, get_bgm_for_category, pick
-    from vlogkit.plan import print_timeline, select_clips
+    from vlogkit.bgm import get_bgm_for_category
+    from vlogkit.plan import direct, print_timeline, select_clips
     from vlogkit.render import render_douyin, render_full
     from vlogkit.understand import annotate_shots
 
@@ -87,12 +87,19 @@ def edit(
     console.rule(f"视觉理解（{provider}）")
     shots = annotate_shots(shots, provider_name=provider)
 
-    # 阶段 3：规划时间线
-    console.rule("时间线规划")
-    timeline = select_clips(shots, target_duration=float(duration))
+    # 阶段 3：规划时间线 —— LLM 导演优先，规则选片器兜底
+    console.rule("时间线规划（LLM 导演）")
+    timeline, concept = direct(shots, target_duration=float(duration))
+    if timeline is None or not timeline.clips:
+        console.print("[yellow]LLM 导演不可用，回退到规则选片器。[/]")
+        timeline = select_clips(shots, target_duration=float(duration))
+        concept = None
     if not timeline.clips:
         console.print("[red]时间线为空，无法继续渲染。[/]")
         raise typer.Exit(1)
+    if concept:
+        console.print(f"[bold magenta]叙事概念：[/]{concept}")
+    console.print(f"导演选了 {len(timeline.clips)} 段，预计 {timeline.total_duration:.1f}s")
 
     # 阶段 4：BGM + 节拍 + 卡点对齐
     console.rule("BGM 与节拍卡点")
