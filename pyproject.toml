@@ -1,0 +1,61 @@
+[project]
+name = "vlogkit"
+version = "0.1.0"
+description = "AI-powered Vlog auto-editor for Mac. National-LLM-first, beat-aligned, Douyin-friendly."
+readme = "README.md"
+authors = [
+    { name = "Haiwen Bao", email = "592123133@qq.com" }
+]
+license = { text = "MIT" }
+requires-python = ">=3.12,<3.13"
+keywords = ["video", "editing", "vlog", "ai", "qwen", "ffmpeg", "douyin"]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Intended Audience :: End Users/Desktop",
+    "License :: OSI Approved :: MIT License",
+    "Operating System :: MacOS :: MacOS X",
+    "Programming Language :: Python :: 3.12",
+    "Topic :: Multimedia :: Video :: Non-Linear Editor",
+]
+dependencies = [
+    "typer>=0.12",
+    "rich>=13",
+    "openai>=1.40",
+    "scenedetect[opencv]>=0.6.4",
+    "opencv-python>=4.10",
+    "librosa>=0.10",
+    "soundfile>=0.12",
+    "numpy>=1.26,<2",
+    "pillow>=10",
+    "python-dotenv>=1",
+    "httpx>=0.27",
+    "tqdm>=4",
+]
+
+[project.scripts]
+vlogkit = "vlogkit.cli:app"
+
+[project.urls]
+Homepage = "https://github.com/haiwenbao/vlogkit"
+Issues = "https://github.com/haiwenbao/vlogkit/issues"
+
+[dependency-groups]
+dev = [
+    "pytest>=8",
+    "pytest-cov>=5",
+    "ruff>=0.6",
+]
+
+[build-system]
+requires = ["uv_build>=0.10.6,<0.11.0"]
+build-backend = "uv_build"
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "W", "UP", "B"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

@@ -1,0 +1,30 @@
+# Python
+__pycache__/
+*.py[oc]
+build/
+dist/
+wheels/
+*.egg-info/
+
+# Environments
+.venv/
+venv/
+.env
+
+# Outputs / caches
+output/
+*.mp4
+*.mov
+*.mp3
+*.m4a
+*.wav
+.vlogkit-cache/
+
+# IDE
+.vscode/
+.idea/
+.DS_Store
+
+# Examples (素材本身不上传)
+examples/*/raw/
+examples/*/output/
