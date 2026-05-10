@@ -141,6 +141,32 @@ def edit(
     console.rule("[bold green]完成[/]")
 
 
+@app.command()
+def bgm(
+    category: Annotated[
+        Optional[str], typer.Option("--category", "-c", help="只列出某一分类")
+    ] = None,
+) -> None:
+    """列出 vlogkit 内置的免版权 BGM 曲目。"""
+    from vlogkit.bgm import CATEGORIES, TRACKS
+
+    table = Table(title=f"BGM 曲库（共 {len(TRACKS)} 首）")
+    table.add_column("分类", style="cyan")
+    table.add_column("曲名", style="yellow")
+    table.add_column("艺术家", style="dim")
+    table.add_column("BPM", style="magenta")
+    table.add_column("ID（用 --bgm-id）", style="green")
+    for t in TRACKS:
+        if category and t.category != category:
+            continue
+        table.add_row(t.category, t.title, t.artist, str(t.bpm), t.id)
+    console.print(table)
+    console.print(f"\n[dim]分类：{', '.join(CATEGORIES)}[/]")
+    console.print(
+        '[dim]使用：vlogkit edit <dir> --bgm <分类> 或 --bgm-file <自己的mp3>[/]'
+    )
+
+
 # 兼容 `vlogkit <dir>` 直接调用
 @app.command(hidden=True)
 def main() -> None:
