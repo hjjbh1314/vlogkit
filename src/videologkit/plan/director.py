@@ -12,8 +12,8 @@ import logging
 
 from openai import OpenAI
 
-from vlogkit.config import Config
-from vlogkit.types import Shot, Timeline, TimelineClip
+from videologkit.config import Config
+from videologkit.types import Shot, Timeline, TimelineClip
 
 logger = logging.getLogger(__name__)
 

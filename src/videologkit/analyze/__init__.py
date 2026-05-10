@@ -6,7 +6,7 @@ from pathlib import Path
 from rich.console import Console
 from rich.progress import track
 
-from vlogkit.types import Shot, VideoMeta
+from videologkit.types import Shot, VideoMeta
 
 from .faces import has_face
 from .probe import list_videos, probe

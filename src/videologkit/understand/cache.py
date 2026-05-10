@@ -6,8 +6,8 @@ import json
 from pathlib import Path
 from typing import Any
 
-from vlogkit.config import Config
-from vlogkit.types import Shot
+from videologkit.config import Config
+from videologkit.types import Shot
 
 
 def _cache_key(shot: Shot, provider: str) -> str:

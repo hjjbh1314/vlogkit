@@ -3,7 +3,7 @@ from __future__ import annotations
 
 import numpy as np
 
-from vlogkit.types import Timeline
+from videologkit.types import Timeline
 
 
 def _nearest(beats: np.ndarray, target: float) -> float:

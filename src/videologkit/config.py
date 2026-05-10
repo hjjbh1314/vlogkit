@@ -19,7 +19,7 @@ class Config:
 
     @classmethod
     def cache_dir(cls) -> Path:
-        d = Path.home() / ".vlogkit"
+        d = Path.home() / ".videologkit"
         d.mkdir(parents=True, exist_ok=True)
         return d
 

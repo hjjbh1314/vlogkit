@@ -9,8 +9,8 @@ from typing import Any
 import cv2
 from openai import OpenAI
 
-from vlogkit.config import Config
-from vlogkit.types import Shot
+from videologkit.config import Config
+from videologkit.types import Shot
 
 from .base import VisualProvider
 

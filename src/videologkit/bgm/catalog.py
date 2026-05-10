@@ -4,7 +4,7 @@
 - catalog.pick("vlog") → 从该分类下随机挑一首（每次结果不同，避免单调）
 - catalog.pick_deterministic("vlog") → 总是同一首（适合调试）
 
-首次使用时自动下载到 ~/.vlogkit/bgm/。
+首次使用时自动下载到 ~/.videologkit/bgm/。
 """
 from __future__ import annotations
 

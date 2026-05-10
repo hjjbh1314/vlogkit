@@ -1,12 +1,12 @@
-# Contributing to vlogkit
+# Contributing to videologkit
 
 欢迎贡献！下面是几个起步指引。
 
 ## 本地开发
 
 ```bash
-git clone https://github.com/hjjbh1314/vlogkit
-cd vlogkit
+git clone https://github.com/hjjbh1314/videologkit
+cd videologkit
 uv sync
 cp .env.example .env  # 填 DASHSCOPE_API_KEY
 ```
@@ -27,7 +27,7 @@ uv run ruff check src/
 
 ### 1. 加 BGM 曲目（最简单）
 
-编辑 `src/vlogkit/bgm/catalog.py`，补一首 CC0 / CC-BY 4.0 的曲子。来源建议：
+编辑 `src/videologkit/bgm/catalog.py`，补一首 CC0 / CC-BY 4.0 的曲子。来源建议：
 - [incompetech.com](https://incompetech.com)（Kevin MacLeod，CC BY 4.0）
 - [pixabay.com/music](https://pixabay.com/music/)（CC0）
 - [Free Music Archive](https://freemusicarchive.org)
@@ -36,7 +36,7 @@ uv run ruff check src/
 
 ### 2. 加视觉理解 provider
 
-实现 `src/vlogkit/understand/base.py:VisualProvider` 接口。已有参考：`qwen.py`。
+实现 `src/videologkit/understand/base.py:VisualProvider` 接口。已有参考：`qwen.py`。
 
 候选 provider：
 - 豆包（火山引擎）
@@ -45,7 +45,7 @@ uv run ruff check src/
 
 ### 3. 加叙事模板
 
-编辑 `src/vlogkit/plan/narrative.py`，补一个新主题的 `ThemeBudget`。例如：
+编辑 `src/videologkit/plan/narrative.py`，补一个新主题的 `ThemeBudget`。例如：
 
 ```python
 WEDDING_TEMPLATE = [
@@ -72,7 +72,7 @@ WEDDING_TEMPLATE = [
 ## 报 bug
 
 issue 模板（手动填）：
-- vlogkit 版本（`vlogkit --version`）
+- videologkit 版本（`videologkit --version`）
 - macOS / Python / ffmpeg 版本
 - 复现命令
 - 报错或异常输出

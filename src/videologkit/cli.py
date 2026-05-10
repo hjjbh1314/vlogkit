@@ -1,4 +1,4 @@
-"""vlogkit CLI 入口。"""
+"""videologkit CLI 入口。"""
 from __future__ import annotations
 
 from pathlib import Path
@@ -8,10 +8,10 @@ import typer
 from rich.console import Console
 from rich.table import Table
 
-from vlogkit import __version__
+from videologkit import __version__
 
 app = typer.Typer(
-    name="vlogkit",
+    name="videologkit",
     help="AI 自动剪辑 Vlog —— 国产模型优先，节拍卡点，抖音友好。",
     no_args_is_help=True,
     rich_markup_mode="rich",
@@ -21,7 +21,7 @@ console = Console()
 
 def _version_callback(value: bool) -> None:
     if value:
-        console.print(f"vlogkit {__version__}")
+        console.print(f"videologkit {__version__}")
         raise typer.Exit()
 
 
@@ -62,18 +62,18 @@ def edit(
     ] = False,
 ) -> None:
     """从素材目录自动剪辑出 Vlog 成片。"""
-    from vlogkit.analyze import analyze_directory
-    from vlogkit.beat import align_to_beats, detect_beats
-    from vlogkit.bgm import get_bgm_for_category
-    from vlogkit.plan import direct, print_timeline, select_clips
-    from vlogkit.render import render_douyin, render_full
-    from vlogkit.understand import annotate_shots
+    from videologkit.analyze import analyze_directory
+    from videologkit.beat import align_to_beats, detect_beats
+    from videologkit.bgm import get_bgm_for_category
+    from videologkit.plan import direct, print_timeline, select_clips
+    from videologkit.render import render_douyin, render_full
+    from videologkit.understand import annotate_shots
 
     if not source_dir.is_dir():
         console.print(f"[red]错误[/]：{source_dir} 不是目录")
         raise typer.Exit(1)
 
-    console.rule(f"[bold green]vlogkit[/] 处理 [cyan]{source_dir}[/]")
+    console.rule(f"[bold green]videologkit[/] 处理 [cyan]{source_dir}[/]")
 
     # 阶段 1：素材分析
     shots, _metas = analyze_directory(
@@ -147,8 +147,8 @@ def bgm(
         Optional[str], typer.Option("--category", "-c", help="只列出某一分类")
     ] = None,
 ) -> None:
-    """列出 vlogkit 内置的免版权 BGM 曲目。"""
-    from vlogkit.bgm import CATEGORIES, TRACKS
+    """列出 videologkit 内置的免版权 BGM 曲目。"""
+    from videologkit.bgm import CATEGORIES, TRACKS
 
     table = Table(title=f"BGM 曲库（共 {len(TRACKS)} 首）")
     table.add_column("分类", style="cyan")
@@ -163,11 +163,11 @@ def bgm(
     console.print(table)
     console.print(f"\n[dim]分类：{', '.join(CATEGORIES)}[/]")
     console.print(
-        '[dim]使用：vlogkit edit <dir> --bgm <分类> 或 --bgm-file <自己的mp3>[/]'
+        '[dim]使用：videologkit edit <dir> --bgm <分类> 或 --bgm-file <自己的mp3>[/]'
     )
 
 
-# 兼容 `vlogkit <dir>` 直接调用
+# 兼容 `videologkit <dir>` 直接调用
 @app.command(hidden=True)
 def main() -> None:
     pass

@@ -4,7 +4,7 @@ from __future__ import annotations
 from rich.console import Console
 from rich.table import Table
 
-from vlogkit.types import Shot, Timeline, TimelineClip
+from videologkit.types import Shot, Timeline, TimelineClip
 
 from .narrative import TRAVEL_VLOG_TEMPLATE, THEME_ORDER, ThemeBudget
 

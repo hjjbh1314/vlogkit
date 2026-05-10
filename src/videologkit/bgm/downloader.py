@@ -1,4 +1,4 @@
-"""BGM 按需下载到 ~/.vlogkit/bgm/。"""
+"""BGM 按需下载到 ~/.videologkit/bgm/。"""
 from __future__ import annotations
 
 from pathlib import Path
@@ -6,7 +6,7 @@ from pathlib import Path
 import httpx
 from rich.console import Console
 
-from vlogkit.config import Config
+from videologkit.config import Config
 
 from .catalog import BGMTrack, pick
 

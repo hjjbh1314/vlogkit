@@ -5,16 +5,16 @@ import json
 import subprocess
 from pathlib import Path
 
-from vlogkit.types import VideoMeta
+from videologkit.types import VideoMeta
 
 VIDEO_EXTS = {".mp4", ".mov", ".m4v", ".mkv", ".webm", ".avi"}
 
-# vlogkit 自身输出文件的名字片段，避免再次扫到当成素材
-_OUTPUT_MARKERS = ("_完整版", "_抖音版", "_v1", "_v2", "_v3", "vlogkit_output")
+# videologkit 自身输出文件的名字片段，避免再次扫到当成素材
+_OUTPUT_MARKERS = ("_完整版", "_抖音版", "_v1", "_v2", "_v3", "videologkit_output")
 
 
 def list_videos(directory: Path) -> list[Path]:
-    """列出目录下的视频文件（自动跳过 vlogkit 自己的输出和隐藏文件）。"""
+    """列出目录下的视频文件（自动跳过 videologkit 自己的输出和隐藏文件）。"""
     if not directory.exists():
         raise FileNotFoundError(f"目录不存在: {directory}")
     return sorted(

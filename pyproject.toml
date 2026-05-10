@@ -1,5 +1,5 @@
 [project]
-name = "vlogkit"
+name = "videologkit"
 version = "0.1.0"
 description = "AI-powered Vlog auto-editor for Mac. National-LLM-first, beat-aligned, Douyin-friendly."
 readme = "README.md"
@@ -33,11 +33,11 @@ dependencies = [
 ]
 
 [project.scripts]
-vlogkit = "vlogkit.cli:app"
+videologkit = "videologkit.cli:app"
 
 [project.urls]
-Homepage = "https://github.com/haiwenbao/vlogkit"
-Issues = "https://github.com/haiwenbao/vlogkit/issues"
+Homepage = "https://github.com/haiwenbao/videologkit"
+Issues = "https://github.com/haiwenbao/videologkit/issues"
 
 [dependency-groups]
 dev = [

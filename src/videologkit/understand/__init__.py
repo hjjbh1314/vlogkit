@@ -4,7 +4,7 @@ from __future__ import annotations
 from rich.console import Console
 from rich.progress import track
 
-from vlogkit.types import Shot
+from videologkit.types import Shot
 
 from . import cache as _cache
 from .base import VisualProvider, get_provider

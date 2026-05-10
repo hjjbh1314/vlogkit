@@ -1,6 +1,6 @@
 <div align="center">
 
-# 🎬 vlogkit
+# 🎬 videologkit
 
 **让 AI 帮你剪 Vlog —— 国产模型优先，节拍卡点，抖音友好**
 
@@ -10,7 +10,7 @@
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 [![Made with Qwen](https://img.shields.io/badge/AI-Qwen3--VL-orange.svg)](https://bailian.console.aliyun.com)
 
-![vlogkit demo](docs/hero.png)
+![videologkit demo](docs/hero.png)
 
 </div>
 
@@ -18,13 +18,13 @@
 
 ## 一句话介绍 / TL;DR
 
-把一堆零散视频丢到 vlogkit，**一行命令**出片：自动选片、按主题编排、卡点剪辑、双输出（抖音版 + 完整版）。
+把一堆零散视频丢到 videologkit，**一行命令**出片：自动选片、按主题编排、卡点剪辑、双输出（抖音版 + 完整版）。
 
 ```bash
-vlogkit edit ~/视频/长沙游记 -d 60 --bgm vlog
+videologkit edit ~/视频/长沙游记 -d 60 --bgm vlog
 ```
 
-**Drop a folder of clips into vlogkit. One command produces a finished Vlog with story arc, beat-aligned cuts, and Douyin-friendly dual outputs.**
+**Drop a folder of clips into videologkit. One command produces a finished Vlog with story arc, beat-aligned cuts, and Douyin-friendly dual outputs.**
 
 ---
 
@@ -45,7 +45,7 @@ vlogkit edit ~/视频/长沙游记 -d 60 --bgm vlog
 输入：`~/Documents/视频剪辑/`（14 段长沙游记原始素材，共 158 秒）
 
 ```bash
-vlogkit edit ~/Documents/视频剪辑 -d 60 --bgm vlog
+videologkit edit ~/Documents/视频剪辑 -d 60 --bgm vlog
 ```
 
 LLM 自动生成的叙事脚本：
@@ -73,8 +73,8 @@ LLM 自动生成的叙事脚本：
 brew install ffmpeg
 brew install uv
 
-git clone https://github.com/hjjbh1314/vlogkit
-cd vlogkit
+git clone https://github.com/hjjbh1314/videologkit
+cd videologkit
 uv sync
 cp .env.example .env
 # 编辑 .env，填入 DASHSCOPE_API_KEY
@@ -92,23 +92,23 @@ API key 获取（5 分钟，免费送 100 万 tokens）：
 
 ```bash
 # 最简单：从素材目录出片
-vlogkit edit ~/视频/长沙游记
+videologkit edit ~/视频/长沙游记
 
 # 指定时长 + BGM 风格
-vlogkit edit ~/视频/长沙游记 -d 45 --bgm chinese
+videologkit edit ~/视频/长沙游记 -d 45 --bgm chinese
 
 # 用自己的 BGM
-vlogkit edit ~/视频/长沙游记 --bgm-file ~/Music/我的BGM.mp3
+videologkit edit ~/视频/长沙游记 --bgm-file ~/Music/我的BGM.mp3
 
 # 不过滤人脸（默认会过滤含人脸镜头保护隐私）
-vlogkit edit ~/视频/长沙游记 --no-face-filter
+videologkit edit ~/视频/长沙游记 --no-face-filter
 
 # 只要抖音版（静音 + 节奏标记）
-vlogkit edit ~/视频/长沙游记 --douyin-only
+videologkit edit ~/视频/长沙游记 --douyin-only
 
 # 列出 BGM 曲库
-vlogkit bgm
-vlogkit bgm -c chinese
+videologkit bgm
+videologkit bgm -c chinese
 ```
 
 输出（写到 `./output/` 默认）：
@@ -140,7 +140,7 @@ vlogkit bgm -c chinese
 
 ## 🎵 BGM 曲库（22 首 / 8 分类）
 
-全部为 [Kevin MacLeod](https://incompetech.com) 的 CC BY 4.0 免版权曲目，首次使用按需下载到 `~/.vlogkit/bgm/`。
+全部为 [Kevin MacLeod](https://incompetech.com) 的 CC BY 4.0 免版权曲目，首次使用按需下载到 `~/.videologkit/bgm/`。
 
 | 分类 | 曲目 |
 |---|---|
@@ -203,6 +203,6 @@ BGM 来自 [incompetech.com](https://incompetech.com) (Kevin MacLeod) — CC BY 
 
 **Built with ❤️ in 长沙 → 南京 by [@hjjbh1314](https://github.com/hjjbh1314)**
 
-⭐ Star me if vlogkit saves you 30 minutes of manual editing!
+⭐ Star me if videologkit saves you 30 minutes of manual editing!
 
 </div>

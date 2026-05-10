@@ -9,8 +9,8 @@ from __future__ import annotations
 import json
 from pathlib import Path
 
-from vlogkit.config import Config
-from vlogkit.types import Timeline
+from videologkit.config import Config
+from videologkit.types import Timeline
 
 from . import ffmpeg_ops as ff
 
