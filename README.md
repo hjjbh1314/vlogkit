@@ -10,6 +10,8 @@
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 [![Made with Qwen](https://img.shields.io/badge/AI-Qwen3--VL-orange.svg)](https://bailian.console.aliyun.com)
 
+![vlogkit demo](docs/hero.png)
+
 </div>
 
 ---
